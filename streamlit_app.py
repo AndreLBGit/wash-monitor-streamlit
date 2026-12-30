@@ -1,3 +1,4 @@
+from http.client import IncompleteRead
 from pathlib import Path
 
 import streamlit as st
@@ -70,7 +71,7 @@ def aggregate_service_level(data) -> pd.DataFrame:
 try:
     try:
         api_data = get_raw_data(API_ENDPOINT)
-    except OSError:
+    except (OSError, IncompleteRead):
         api_data = get_raw_data(Path(__file__).parent / "datasets" / "combined_service_level_data.csv")
         st.warning("The online dataset is unavailable. Showing the bundled copy, which may be older.")
 except Exception as e:
